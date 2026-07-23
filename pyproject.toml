@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-archive-kit"
+version = "0.1.0"
+description = "Repository-owned shared memory and archive transactions for Codex and Claude"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "LilacZhang" }]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = []
+
+[project.scripts]
+agent-archive = "agent_archive_kit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/LilacZhang/agent-archive-kit"
+Repository = "https://github.com/LilacZhang/agent-archive-kit"
+Issues = "https://github.com/LilacZhang/agent-archive-kit/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_archive_kit"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/README.md",
+  "/LICENSE",
+  "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
