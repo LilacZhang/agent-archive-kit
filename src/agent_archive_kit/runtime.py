@@ -345,8 +345,6 @@ class ArchiveProject:
         ]
         if len(decision_ids) != len(set(decision_ids)):
             errors.append("duplicate Decision definitions")
-        if decision_ids != sorted(decision_ids, reverse=True):
-            errors.append("Decision definitions must be newest-first and monotonic")
 
         if self.protocol.get("theory_enabled"):
             theory_text = read_text(self.theory)

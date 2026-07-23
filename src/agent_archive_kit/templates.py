@@ -176,6 +176,22 @@ def archive_protocol(spec: InstallationSpec) -> str:
         extra = """
 - **Research L1**: `experiment-plan.md` indexes `docs/plans/`; Theory ledger
   tracks H/T/C; completed experiments and tuning log stay concise.
+
+Research lifecycle:
+
+- Keep the active plan at `docs/plans/<codename>.md`; the memory plan is an
+  index plus measured Gate state.
+- On a Phase/Gate transition, update the plan, detailed experiment document,
+  memory index, and tuning log together.
+- On termination, move the plan to
+  `docs/archive/plans/YYYY-MM-DD-<codename>.md`, record the outcome, and switch
+  the index.
+- Save confirmed experiment/cross reviews under
+  `docs/reviews/YYYY-MM-DD-<mode>-<slug>.md`; do not point memory at a
+  replaceable temporary review output.
+- Theory ledger IDs are H-NNN, T-NNN, and C-NNN. Allowed states are `OPEN`,
+  `SUPPORTED`, `REFUTED`, `CONDITIONAL`, and `SUPERSEDED`; changes require
+  verified experimental, mathematical, source-code, or literature evidence.
 """
     order = "\n".join(
         f"{index}. `{path}`"

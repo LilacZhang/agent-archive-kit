@@ -261,13 +261,15 @@ def handoff_check(root: Path) -> dict[str, str]:
         codex_read = run(
             [
                 codex,
+                "--ask-for-approval",
+                "never",
+                "-c",
+                'model_reasoning_effort="low"',
                 "exec",
                 "-C",
                 str(clone),
                 "--sandbox",
                 "read-only",
-                "--ask-for-approval",
-                "never",
                 "--ephemeral",
                 prompt,
             ],
@@ -282,9 +284,11 @@ def handoff_check(root: Path) -> dict[str, str]:
                 "--no-session-persistence",
                 "--permission-mode",
                 "dontAsk",
+                "--effort",
+                "low",
+                prompt,
                 "--tools",
                 "Read,Bash",
-                prompt,
             ],
             cwd=clone,
         ).stdout
@@ -298,13 +302,15 @@ def handoff_check(root: Path) -> dict[str, str]:
         codex_archive = run(
             [
                 codex,
+                "--ask-for-approval",
+                "never",
+                "-c",
+                'model_reasoning_effort="low"',
                 "exec",
                 "-C",
                 str(clone),
                 "--sandbox",
                 "workspace-write",
-                "--ask-for-approval",
-                "never",
                 "--ephemeral",
                 (
                     "Use the repository project-archive skill to persist this verified "
@@ -336,14 +342,16 @@ def handoff_check(root: Path) -> dict[str, str]:
                 "--no-session-persistence",
                 "--permission-mode",
                 "acceptEdits",
-                "--tools",
-                "Read,Edit,Bash",
+                "--effort",
+                "low",
                 (
                     "Follow the repository startup instructions. Confirm you can read "
                     f"{codex_sentinel}, then use the project-archive skill to persist "
                     f"this verified handoff sentinel: {claude_sentinel}. Do not commit. "
                     "Finish the archive transaction and report the new revision."
                 ),
+                "--tools",
+                "Read,Edit,Bash",
             ],
             cwd=clone,
         )
@@ -364,13 +372,15 @@ def handoff_check(root: Path) -> dict[str, str]:
         final_read = run(
             [
                 codex,
+                "--ask-for-approval",
+                "never",
+                "-c",
+                'model_reasoning_effort="low"',
                 "exec",
                 "-C",
                 str(clone),
                 "--sandbox",
                 "read-only",
-                "--ask-for-approval",
-                "never",
                 "--ephemeral",
                 (
                     "Follow the repository startup instructions. Return only both "
