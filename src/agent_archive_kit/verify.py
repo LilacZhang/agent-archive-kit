@@ -415,7 +415,11 @@ def verify_project(root: Path, *, mode: str) -> dict[str, object]:
                 "transaction": transaction_check,
                 "handoff": handoff_check,
             }[name](root)
-        except (ArchiveError, OSError, subprocess.CalledProcessError) as exc:
+        except subprocess.CalledProcessError as exc:
+            detail = (exc.stderr or exc.stdout or str(exc)).strip()
+            result = {"name": name, "status": "FAIL", "detail": detail}
+            failed = True
+        except (ArchiveError, OSError) as exc:
             result = {"name": name, "status": "FAIL", "detail": str(exc)}
             failed = True
         checks.append(result)
